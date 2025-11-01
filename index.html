@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Anacleta 💌</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #0f172a 0%, #1f2937 50%, #7c3aed 100%);
+      --card: #0b1220;
+      --accent: #ff66a3;
+      --accent-light: #ff8fb8;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-2: rgba(255, 255, 255, 0.03);
+      --radius: 20px;
+      --text: #f8fafc;
+      --text-secondary: rgba(248, 250, 252, 0.85);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial;
+      transition: all 0.5s ease;
+    }
+
+    .light-mode {
+      --bg: linear-gradient(135deg, #f0f4ff 0%, #e6e9ff 50%, #d6bcfa 100%);
+      --card: #ffffff;
+      --accent: #e91e63;
+      --accent-light: #f06292;
+      --glass: rgba(0, 0, 0, 0.03);
+      --glass-2: rgba(0, 0, 0, 0.01);
+      --text: #1e293b;
+      --text-secondary: rgba(30, 41, 59, 0.85);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      color: var(--text);
+      transition: background 0.5s ease;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 0;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.5s ease;
+    }
+
+    .left {
+      padding: 48px;
+    }
+
+    .right {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.lead {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .heart {
+      width: 110px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 18px rgba(124, 58, 237, 0.25));
+      transition: transform 0.3s ease;
+    }
+
+    .heart:hover {
+      transform: scale(1.05);
+    }
+
+    .heart svg {
+      width: 84px;
+      height: 84px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.18);
+      color: white;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .light-mode .btn.secondary {
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .message-box {
+      margin-top: 22px;
+      background: var(--glass);
+      padding: 18px;
+      border-radius: 12px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .message-box:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .typewriter {
+      font-size: 20px;
+      line-height: 1.5;
+      text-align: center;
+      white-space: pre-wrap;
+      min-height: 1.5em;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .float-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .float-heart {
+      position: absolute;
+      opacity: 0;
+      transform: translateY(20px) scale(0.6);
+      animation: rise 6s linear infinite;
+    }
+
+    .float-heart svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    @keyframes rise {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.6);
+      }
+      10% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-220px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-440px) scale(0.6);
+      }
+    }
+
+    .controls {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .control-btn {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.1);
+    }
+
+    .music-control {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass);
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    .music-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .music-btn:hover {
+      color: var(--accent);
+    }
+
+    .volume-slider {
+      width: 80px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .custom-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .custom-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-modal:hover {
+      color: var(--accent);
+    }
+
+    .color-picker {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .color-option {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .color-option:hover {
+      transform: scale(1.1);
+    }
+
+    .color-option.active {
+      border-color: white;
+    }
+
+    .custom-textarea {
+      width: 100%;
+      height: 200px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px;
+      color: var(--text);
+      font-family: inherit;
+      resize: none;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--glass);
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Estilos para a foto */
+    .photo-container {
+      width: 160px;
+      height: 160px;
+      border-radius: 20px;
+      background: var(--glass-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto 18px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .photo-container:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .photo-placeholder:hover {
+      color: var(--accent);
+    }
+
+    .photo-placeholder i {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .photo-btn {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .photo-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 880px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+      .right {
+        order: -1;
+        padding: 20px;
+      }
+      .left {
+        padding: 28px;
+      }
+      .controls {
+        top: 10px;
+        right: 10px;
+      }
+      .music-control {
+        bottom: 10px;
+        left: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .typewriter {
+        font-size: 18px;
+      }
+      .btn {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="heart" aria-hidden>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.1 21s-7.1-4.35-9.2-7.1C-1 8.9 5.5 3 9.9 6.6 12.1 8.4 12 9.5 12 9.5s.1-1.1 2.1-2.9C18.5 3 25 8.9 21.1 13.9c-2.1 2.75-9 7.1-9 7.1z" fill="url(#g)" />
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--accent)" />
+                <stop offset="1" stop-color="var(--accent-light)" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Para Anacleta</h1>
+          <p class="lead">Uma pequena declaração criada com carinho — abra o botão quando estiver pronta(o).</p>
+        </div>
+      </div>
+
+      <div class="message-box">
+        <div class="typewriter" id="typewriter">Clique em "Ler declaração" para começar...</div>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:18px;align-items:center">
+        <button class="btn" id="revealBtn">
+          <i class="fas fa-play"></i> Ler declaração
+        </button>
+        <button class="btn secondary" id="customBtn">
+          <i class="fas fa-cog"></i> Personalizar
+        </button>
+      </div>
+
+      <div class="small">Quer alterar o texto, cores ou efeitos? Clique em "Personalizar".</div>
+    </div>
+
+    <div class="right">
+      <div class="controls">
+        <button class="control-btn" id="themeToggle" title="Alternar tema">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="control-btn" id="heartsToggle" title="Alternar corações flutuantes">
+          <i class="fas fa-heart"></i>
+        </button>
+      </div>
+
+      <div style="text-align:center">
+        <h2 style="margin:0 0 6px">Olá, Djamila ✨</h2>
+        <p style="margin:0 0 18px;color:var(--text-secondary)">Alguém escreveu estas palavras para você.</p>
+        
+        <!-- Container da foto -->
+        <div class="photo-container" id="photoContainer">
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <i class="fas fa-camera"></i>
+            <span>Adicionar foto</span>
+          </div>
+          <img class="photo-preview" id="photoPreview" alt="Foto de Djamila">
+        </div>
+        
+        <div class="photo-actions">
+          <button class="photo-btn" id="addPhotoBtn">
+            <i class="fas fa-plus"></i> Adicionar
+          </button>
+          <button class="photo-btn" id="removePhotoBtn" style="display:none">
+            <i class="fas fa-trash"></i> Remover
+          </button>
+        </div>
+      </div>
+
+      <div class="music-control">
+        <button class="music-btn" id="musicToggle">
+          <i class="fas fa-music"></i>
+        </button>
+        <input type="range" min="0" max="100" value="50" class="volume-slider" id="volumeSlider">
+      </div>
+    </div>
+
+    <div class="float-wrap" id="floatWrap" aria-hidden>
+      <div class="float-heart" style="left:10%;animation-delay:0s"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9-7.1C-1 8.9 5.5 3 9.9 6.6 12.1 8.4 12 9.5 12 9.5s.1-1.1 2.1-2.9C18.5 3 25 8.9 21.1 13.9c-2 2.75-9 7.1-9 7.1z" fill="var(--accent)"/></svg></div>
+      <div class="float-heart" style="left:30%;animation-delay:1.2s"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9-7.1C-1 8.9 5.5 3 9.9 6.6 12.1 8.4 12 9.5 12 9.5s.1-1.1 2.1-2.9C18.5 3 25 8.9 21.1 13.9c-2 2.75-9 7.1-9 7.1z" fill="var(--accent-light)"/></svg></div>
+      <div class="float-heart" style="left:70%;animation-delay:2.5s"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9-7.1C-1 8.9 5.5 3 9.9 6.6 12.1 8.4 12 9.5 12 9.5s.1-1.1 2.1-2.9C18.5 3 25 8.9 21.1 13.9c-2 2.75-9 7.1-9 7.1z" fill="var(--accent)"/></svg></div>
+    </div>
+  </div>
+
+  <div class="custom-modal" id="customModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Personalizar</h3>
+        <button class="close-modal" id="closeModal">&times;</button>
+      </div>
+      <div class="color-picker">
+        <div class="color-option active" style="background: #ff66a3;" data-accent="#ff66a3" data-light="#ff8fb8"></div>
+        <div class="color-option" style="background: #7c3aed;" data-accent="#7c3aed" data-light="#a78bfa"></div>
+        <div class="color-option" style="background: #0ea5e9;" data-accent="#0ea5e9" data-light="#38bdf8"></div>
+        <div class="color-option" style="background: #10b981;" data-accent="#10b981" data-light="#34d399"></div>
+        <div class="color-option" style="background: #f59e0b;" data-accent="#f59e0b" data-light="#fbbf24"></div>
+      </div>
+      <textarea class="custom-textarea" id="customTextarea" placeholder="Digite sua declaração personalizada aqui..."></textarea>
+      <div class="modal-actions">
+        <button class="btn secondary" id="cancelBtn">Cancelar</button>
+        <button class="btn" id="saveBtn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="photoInput" accept="image/*" style="display:none">
+
+  <audio id="backgroundMusic" loop>
+    <source src="https://assets.codepen.io/1468070/romantic-piano.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Elementos DOM
+    const tw = document.getElementById('typewriter');
+    const btn = document.getElementById('revealBtn');
+    const customBtn = document.getElementById('customBtn');
+    const customModal = document.getElementById('customModal');
+    const closeModal = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const customTextarea = document.getElementById('customTextarea');
+    const themeToggle = document.getElementById('themeToggle');
+    const heartsToggle = document.getElementById('heartsToggle');
+    const floatWrap = document.getElementById('floatWrap');
+    const musicToggle = document.getElementById('musicToggle');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    const progress = document.getElementById('progress');
+    const colorOptions = document.querySelectorAll('.color-option');
+    
+    // Elementos da foto
+    const photoContainer = document.getElementById('photoContainer');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+    const photoPreview = document.getElementById('photoPreview');
+    const addPhotoBtn = document.getElementById('addPhotoBtn');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const photoInput = document.getElementById('photoInput');
+
+    // Texto padrão
+    let lines = [
+      "Gosto muito de ti.",
+      "Você é muito linda.",
+      "Gosto muito de falar contigo.",
+      "Fico feliz quando conversamos e penso em você o dia todo.",
+      "Sei que talvez seja inesperado, mas precisava dizer o que sinto.",
+      "Adoro o teu sorriso, ele ilumina o meu dia.",
+      "A tua voz é suave e me acalma.",
+      "Cada mensagem tua me arranca um sorriso.",
+      "Sinto algo especial quando falo contigo.",
+      "És única e especial de um jeito que não sei explicar.",
+      "Quando olho para ti, esqueço o resto do mundo.",
+      "Espero que saibas o quanto és importante para mim.",
+      "És linda por dentro e por fora.",
+      "A tua presença torna tudo melhor.",
+      "Só queria que soubesses o quanto te admiro."
+    ];
+
+    // Estado da aplicação
+    let idxLine = 0;
+    let typing = false;
+    let isLightMode = false;
+    let heartsEnabled = true;
+    let musicEnabled = false;
+
+    // Funções utilitárias
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    // Efeito de digitação
+    async function typeLine(text) {
+      typing = true;
+      tw.textContent = '';
+      
+      // Atualizar barra de progresso
+      const progressPercent = (idxLine / lines.length) * 100;
+      progress.style.width = `${progressPercent}%`;
+      
+      for (let i = 0; i < text.length; i++) {
+        tw.textContent += text[i];
+        await sleep(40 + Math.random() * 40);
+      }
+      typing = false;
+    }
+
+    // Revelar mensagem
+    async function reveal() {
+      if (typing) return;
+      
+      // Efeito de confete na última mensagem
+      if (idxLine === lines.length - 1) {
+        createConfetti();
+      }
+      
+      if (idxLine >= lines.length) {
+        idxLine = 0;
+        tw.textContent = 'Clique em "Ler declaração" para recomeçar...';
+        progress.style.width = '0%';
+        return;
+      }
+      
+      await typeLine(lines[idxLine]);
+      idxLine++;
+    }
+
+    // Criar confete
+    function createConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = getRandomColor();
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(confetti);
+        
+        // Animação
+        const animation = confetti.animate([
+          { opacity: 1, transform: `translateY(0) rotate(0deg)` },
+          { opacity: 1, transform: `translateY(${Math.random() * 200 + 100}px) rotate(${Math.random() * 360}deg)` }
+        ], {
+          duration: 1000 + Math.random() * 2000,
+          easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+        });
+        
+        animation.onfinish = () => {
+          confetti.remove();
+        };
+      }
+    }
+
+    // Cor aleatória para confete
+    function getRandomColor() {
+      const colors = ['#ff66a3', '#ff8fb8', '#7c3aed', '#a78bfa', '#0ea5e9', '#38bdf8', '#10b981', '#34d399', '#f59e0b', '#fbbf24'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // Alternar tema claro/escuro
+    function toggleTheme() {
+      isLightMode = !isLightMode;
+      document.documentElement.classList.toggle('light-mode', isLightMode);
+      themeToggle.innerHTML = isLightMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    // Alternar corações flutuantes
+    function toggleHearts() {
+      heartsEnabled = !heartsEnabled;
+      floatWrap.style.display = heartsEnabled ? 'block' : 'none';
+      heartsToggle.style.color = heartsEnabled ? 'var(--accent)' : 'var(--text)';
+    }
+
+    // Alternar música
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      
+      if (musicEnabled) {
+        backgroundMusic.play().catch(e => console.log('Autoplay bloqueado:', e));
+        musicToggle.style.color = 'var(--accent)';
+      } else {
+        backgroundMusic.pause();
+        musicToggle.style.color = 'var(--text)';
+      }
+    }
+
+    // Atualizar volume
+    function updateVolume() {
+      backgroundMusic.volume = volumeSlider.value / 100;
+    }
+
+    // Abrir modal de personalização
+    function openCustomModal() {
+      customTextarea.value = lines.join('\n');
+      customModal.classList.add('active');
+    }
+
+    // Fechar modal de personalização
+    function closeCustomModal() {
+      customModal.classList.remove('active');
+    }
+
+    // Salvar personalizações
+    function saveCustomizations() {
+      const newText = customTextarea.value;
+      if (newText.trim()) {
+        lines = newText.split('\n').map(s => s.trim()).filter(Boolean);
+        idxLine = 0;
+        tw.textContent = 'Texto atualizado. Clique em "Ler declaração".';
+        progress.style.width = '0%';
+      }
+      closeCustomModal();
+    }
+
+    // Alterar cor de destaque
+    function changeAccentColor(accent, light) {
+      document.documentElement.style.setProperty('--accent', accent);
+      document.documentElement.style.setProperty('--accent-light', light);
+      
+      // Atualizar seleção de cores
+      colorOptions.forEach(option => {
+        option.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    // Funções para a foto
+    function addPhoto() {
+      photoInput.click();
+    }
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          photoPreview.src = e.target.result;
+          photoPreview.style.display = 'block';
+          photoPlaceholder.style.display = 'none';
+          removePhotoBtn.style.display = 'block';
+          addPhotoBtn.textContent = 'Alterar';
+          
+          // Salvar no localStorage
+          localStorage.setItem('djamilaPhoto', e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function removePhoto() {
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+      removePhotoBtn.style.display = 'none';
+      addPhotoBtn.textContent = 'Adicionar';
+      photoInput.value = '';
+      
+      // Remover do localStorage
+      localStorage.removeItem('djamilaPhoto');
+    }
+
+    // Carregar foto salva (se existir)
+    function loadSavedPhoto() {
+      const savedPhoto = localStorage.getItem('djamilaPhoto');
+      if (savedPhoto) {
+        photoPreview.src = savedPhoto;
+        photoPreview.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+        removePhotoBtn.style.display = 'block';
+        addPhotoBtn.textContent = 'Alterar';
+      }
+    }
+
+    // Event listeners
+    btn.addEventListener('click', reveal);
+    customBtn.addEventListener('click', openCustomModal);
+    closeModal.addEventListener('click', closeCustomModal);
+    cancelBtn.addEventListener('click', closeCustomModal);
+    saveBtn.addEventListener('click', saveCustomizations);
+    themeToggle.addEventListener('click', toggleTheme);
+    heartsToggle.addEventListener('click', toggleHearts);
+    musicToggle.addEventListener('click', toggleMusic);
+    volumeSlider.addEventListener('input', updateVolume);
+    
+    // Event listeners para foto
+    addPhotoBtn.addEventListener('click', addPhoto);
+    removePhotoBtn.addEventListener('click', removePhoto);
+    photoInput.addEventListener('change', handlePhotoSelect);
+    photoContainer.addEventListener('click', addPhoto);
+
+    // Tecla Enter para revelar mensagem
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') reveal();
+    });
+
+    // Event listeners para opções de cor
+    colorOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        const accent = this.getAttribute('data-accent');
+        const light = this.getAttribute('data-light');
+        changeAccentColor(accent, light);
+      });
+    });
+
+    // Clique fora do modal para fechar
+    customModal.addEventListener('click', (e) => {
+      if (e.target === customModal) {
+        closeCustomModal();
+      }
+    });
+
+    // Configurar volume inicial
+    backgroundMusic.volume = 0.5;
+    volumeSlider.value = 50;
+
+    // Carregar foto salva ao iniciar
+    loadSavedPhoto();
+  </script>
+</body>
+</html>
